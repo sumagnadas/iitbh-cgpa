@@ -8,6 +8,7 @@ const gradePointMap = {
 	'C': 6,
 	'C-': 5,
 	'D': 4,
+	'D-':2,
 	'FS': 0,
 	'FR': 0,
 	'F': 0,
@@ -16,7 +17,8 @@ const gradePointMap = {
 	'':0,
 	'S':0,
 	'S S':0,
-	'SS':0
+	'SS':0,
+	'W':0,
 };
 const round = n => Math.round(n * 100) / 100;
 
@@ -28,7 +30,8 @@ const isGraded = course =>
 	course.electiveType.toLowerCase() !== 'non-graded' &&
 	course.electiveType.toLowerCase() !== 'audit' &&
 	!course.code.startsWith('AA') &&
-	!course.code.startsWith('EP');
+	!course.code.startsWith('EP') &&
+	!course.grade.includes('W');
 
 const parseCourse = node => ({
 	code: getColumnText(node, 1),
